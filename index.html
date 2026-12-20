@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameZone — компьютерный клуб на Беринга, 5 · 24/7</title>
+<meta name="description" content="Компьютерный клуб GameZone в Петербурге: общий зал, VIP, Premium с RTX 4060 и PS5. Улица Беринга, 5, круглосуточно. Бонусы за каждое посещение.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0b'/%3E%3Cpath fill='%23d6f23a' d='M5 9h8v3H8v8h3v-4h-2v-3h5v10H5zM17 9h10v3l-6 8h6v3H17v-3l6-8h-6z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hall.jpg">
+<style>
+:root{
+  --bg:#0b0b0b; --bg2:#141414; --bg3:#1c1c1c; --wh:#f4f4f0; --gr:#e4e4de; --ink:#0b0b0b;
+  --lime:#d6f23a; --lime-h:#e3fb5a;
+  --mut:rgba(244,244,240,.62); --dim:rgba(244,244,240,.4); --line:rgba(244,244,240,.16);
+  --imut:rgba(11,11,11,.6); --iline:rgba(11,11,11,.14);
+  --d:"Anton", Impact, sans-serif; --f:"Onest", system-ui, sans-serif;
+  --edge:clamp(16px,2.4vw,40px); --hh:64px; --e:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hh);-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--wh);font:500 17px/1.5 var(--f);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.wrap{max-width:1760px;margin:0 auto;padding:0 var(--edge)}
+.ar{width:.8em;height:.8em;margin-left:.4em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:square}
+.D{font-family:var(--d);font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:0}
+
+/* шапка */
+.hd{position:sticky;top:0;z-index:50;height:var(--hh);background:var(--bg);border-bottom:1px solid var(--line)}
+.hd-in{height:100%;display:flex;align-items:center}
+.logo{display:flex;align-items:center;gap:14px;padding-right:clamp(20px,3vw,56px);height:36px;border-right:1px solid var(--line)}
+.logo svg{height:30px;width:auto;fill:var(--lime)}
+.logo b{font:700 30px/1 var(--f);letter-spacing:-.03em}
+.nav{display:flex;gap:clamp(24px,4vw,72px);margin-left:clamp(28px,4.6vw,88px);font-size:19px;font-weight:500}
+.nav a{padding:6px 0;border-bottom:2px solid transparent;transition:border-color .2s var(--e)}
+.nav a:hover{border-color:var(--lime)}
+.hd-r{margin-left:auto;display:flex;align-items:center;gap:clamp(20px,3vw,48px);height:36px;padding-left:clamp(20px,3vw,56px);border-left:1px solid var(--line)}
+.hd-tel{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 26px;font:600 18px/1 var(--f);white-space:nowrap;transition:background-color .2s var(--e),color .2s var(--e),border-color .2s var(--e)}
+.btn-l{background:var(--lime);color:var(--ink)}
+.btn-l:hover{background:var(--lime-h)}
+.btn-k{background:var(--ink);color:var(--wh)}
+.btn-k:hover{background:#262626}
+.btn-o{border:1.5px solid var(--line);color:var(--wh)}
+.btn-o:hover{border-color:var(--wh)}
+.burger{display:none;width:44px;height:44px;flex-direction:column;justify-content:center;gap:7px;padding:0 10px}
+.burger i{display:block;height:2px;background:var(--wh);transition:transform .25s var(--e)}
+
+/* первый экран */
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px;padding-top:clamp(12px,1.6vw,28px);padding-bottom:clamp(10px,1.2vw,20px)}
+h1{font-size:clamp(84px,10.8vw,220px);white-space:nowrap}
+.meta span{display:block}
+.meta{border-left:1px solid var(--line);padding:6px 0 6px clamp(20px,2.4vw,40px);font-size:clamp(18px,1.6vw,28px);line-height:1.3;text-transform:uppercase;font-weight:500;margin-right:clamp(0px,1vw,20px)}
+.band{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,30%);height:clamp(320px,25vw,440px);position:relative}
+.band-ph{position:relative;overflow:hidden;margin-right:-64px}
+.band-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.band-p{position:relative;z-index:1;background:var(--lime);color:var(--ink);clip-path:polygon(72px 0,100% 0,100% 100%,0 100%,0 72px);display:flex;flex-direction:column;justify-content:center;padding:32px clamp(24px,2.6vw,48px) 32px clamp(40px,3.4vw,64px)}
+.band-p .D{font-size:clamp(64px,7vw,132px)}
+.band-p p{font-size:clamp(18px,1.6vw,28px);line-height:1.25;margin-top:.7em;max-width:14em}
+.ul{display:inline-flex;align-items:center;margin-top:1.3em;font-size:clamp(18px,1.6vw,28px);font-weight:700;padding-bottom:6px;border-bottom:2.5px solid currentColor;align-self:flex-start}
+.ul:hover{border-color:transparent}
+.info{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.info>*{display:flex;align-items:center;gap:16px;height:60px;padding:0 var(--edge);font-size:19px}
+.info>*+*{border-left:1px solid var(--line)}
+.info svg:not(.ar){width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;flex:none}
+.info a{justify-content:center}
+.info a:hover{color:var(--lime)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);height:clamp(130px,9.4vw,170px)}
+.tile{position:relative;overflow:hidden;display:flex;align-items:center;padding:0 clamp(16px,2vw,32px);font:700 clamp(24px,2.6vw,46px)/1.02 var(--f);letter-spacing:-.02em;transition:filter .2s var(--e)}
+.tile:hover{filter:brightness(1.06)}
+.t1{background:var(--wh);color:var(--ink)}
+.t2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t3{background:var(--bg2)}
+.t4{background:var(--gr);color:var(--ink)}
+.t4 .crown{position:absolute;right:6%;top:50%;width:30%;transform:translateY(-50%) rotate(-8deg);color:var(--ink)}
+.t-k{position:absolute;left:clamp(16px,2vw,32px);bottom:12px;font:500 13px/1 var(--f);letter-spacing:0;opacity:.55}
+
+/* общие секции */
+.sec{padding:clamp(80px,8vw,140px) 0}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);align-items:end;gap:32px;margin-bottom:clamp(40px,4vw,64px)}
+.sec-h .D{font-size:clamp(64px,9vw,160px)}
+.sec-h p{color:var(--mut);font-size:17px}
+.light{background:var(--wh);color:var(--ink)}
+.light .sec-h p{color:var(--imut)}
+
+/* залы */
+.halls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.hall{padding:32px clamp(20px,2.4vw,40px) 36px;display:flex;flex-direction:column}
+.hall+.hall{border-left:1px solid var(--line)}
+.h-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.hall .D{font-size:clamp(44px,4vw,72px)}
+.h-from{font:400 clamp(28px,2.4vw,40px)/1 var(--d);white-space:nowrap}
+.h-from small{font:500 14px/1 var(--f);color:var(--mut);margin-left:4px}
+.hall.hp .h-from{color:var(--lime)}
+.h-sub{color:var(--mut);margin-top:12px;font-size:16px}
+.spec{margin-top:28px;display:grid;gap:0;flex:1}
+.spec div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.spec dt{color:var(--dim)}
+.spec dd{font-weight:600}
+.hall .btn{margin-top:28px;align-self:flex-start}
+.ps{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ps-ph{min-height:420px;position:relative;overflow:hidden}
+.ps-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ps-tx{padding:clamp(32px,4vw,64px) clamp(20px,3vw,56px);display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--line)}
+.ps-tx .D{font-size:clamp(56px,6vw,110px)}
+.ps-tx p{margin-top:20px;font-size:clamp(18px,1.4vw,22px);max-width:26em;color:var(--mut)}
+.ps-tx b.D{display:block;margin-top:28px;font-size:clamp(40px,3.4vw,60px);color:var(--lime)}
+.ps-tx b small{font:500 16px/1 var(--f);color:var(--mut);margin-left:6px;text-transform:none}
+.strip{display:grid;grid-template-columns:2fr 1fr 1.4fr 1fr;gap:4px;margin-top:4px;height:clamp(220px,20vw,360px)}
+.strip img{width:100%;height:100%;object-fit:cover}
+
+/* тарифы */
+.tg{display:inline-flex;border:1.5px solid var(--iline);margin-bottom:28px}
+.tg button{height:48px;padding:0 26px;font-weight:600;font-size:17px;transition:background-color .2s var(--e),color .2s var(--e)}
+.tg button[aria-pressed=true]{background:var(--ink);color:var(--wh)}
+.tw{overflow-x:auto}
+.pt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:560px}
+.pt th,.pt td{border-bottom:1px solid var(--iline);text-align:left}
+.pt thead th{padding:0 12px 14px;font:400 clamp(26px,2.4vw,40px)/1 var(--d);text-transform:uppercase}
+.pt thead th:first-child{font:600 14px/1 var(--f);color:var(--imut);text-transform:none;vertical-align:bottom;padding-left:0}
+.pt tbody th{padding:0;font-weight:600;font-size:18px;width:30%}
+.pt td{padding:0}
+.pt td button{width:100%;text-align:left;padding:20px 12px;font:400 clamp(24px,2vw,34px)/1 var(--d);transition:background-color .15s var(--e)}
+.pt td button:hover{background:rgba(11,11,11,.05)}
+.pt td button[aria-pressed=true]{background:var(--lime)}
+.pt td button small{font:500 13px/1 var(--f);color:var(--imut);margin-left:4px}
+.sum{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;background:var(--ink);color:var(--wh);padding:24px clamp(20px,2.6vw,40px)}
+.sum-k{color:var(--mut);font-size:16px}
+.sum-p{font:400 clamp(48px,4.4vw,80px)/1 var(--d);margin-top:6px;font-variant-numeric:tabular-nums}
+.sum-b{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.sum-b .btn{height:56px}
+.sum-n{grid-column:1/-1;font-size:14px;color:var(--lime);margin-top:-8px}
+.note{margin-top:18px;color:var(--imut);font-size:15px}
+
+/* акции */
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.pc{padding:32px clamp(20px,2.4vw,40px) 40px;display:flex;flex-direction:column}
+.pc+.pc{border-left:1px solid var(--line)}
+.pc-n{font:400 22px/1 var(--d);color:var(--lime)}
+.pc .D{font-size:clamp(40px,3.6vw,64px);margin-top:18px}
+.pc p{margin-top:16px;color:var(--mut);font-size:16px;max-width:26em}
+.lad{margin-top:auto;padding-top:36px;display:grid;gap:8px}
+.lad div{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:14px;font-size:15px}
+.lad span{color:var(--mut)}
+.lad i{display:flex;align-items:center;height:40px;background:var(--bg3);font:400 22px/1 var(--d);padding:0 14px;color:var(--wh)}
+.lad i.hi{background:var(--lime);color:var(--ink)}
+.big24{margin-top:auto;padding-top:36px;font:400 clamp(120px,11vw,200px)/.8 var(--d);color:var(--lime)}
+.big24 small{font:500 18px/1 var(--f);color:var(--mut);margin-left:10px}
+.soc{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+
+/* отзывы */
+.rv-top{display:flex;align-items:center;gap:20px}
+.rv-top b{font:400 clamp(96px,9vw,160px)/.8 var(--d)}
+.rv-top span{font-weight:600;line-height:1.3}
+.rv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,40px)}
+.rv blockquote{border-top:3px solid var(--ink);padding-top:24px}
+.rv p{font-size:clamp(18px,1.4vw,22px);line-height:1.35;font-weight:600}
+.rv cite{display:block;margin-top:16px;font-style:normal;color:var(--imut);font-size:15px}
+
+/* контакты */
+.ct{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ct-tx{padding:clamp(32px,4vw,64px) clamp(20px,3vw,56px) clamp(32px,4vw,64px) 0;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.ct-a{font:400 clamp(48px,4.6vw,84px)/.92 var(--d);text-transform:uppercase}
+.ct-l{margin-top:22px;color:var(--mut);font-size:18px}
+.ct-tel{margin-top:32px;font:400 clamp(36px,3vw,52px)/1 var(--d);font-variant-numeric:tabular-nums}
+.ct-tel:hover{color:var(--lime)}
+.ct-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px}
+.ct-b .btn{padding:0 12px}
+.ct-b .btn-l{grid-column:1/-1;height:56px}
+.ct-ph{margin-top:auto;padding-top:36px}
+.ct-ph img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.ct-ph figcaption{margin-top:10px;font-size:14px;color:var(--dim)}
+.ct-map{min-height:560px}
+.ct-map iframe{display:block;width:100%;height:100%;min-height:560px;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
+.ft{padding:28px 0;color:var(--dim);font-size:15px}
+.ft-in{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+
+@media (max-width:1280px){
+  .hd-tel{display:none}
+  .nav{gap:28px;font-size:17px}
+  .rv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spec div{grid-template-columns:92px minmax(0,1fr)}
+}
+@media (max-width:1280px){
+  h1{font-size:clamp(84px,13.4vw,220px)}
+  .top{grid-template-columns:minmax(0,1fr)}
+  .meta{border-left:0;border-top:1px solid var(--line);padding:14px 0 4px;display:flex;gap:6px 14px;flex-wrap:wrap}
+  .meta span{display:inline}
+}
+@media (max-width:1100px){
+  .halls,.pr{grid-template-columns:minmax(0,1fr)}
+  .hall+.hall,.pc+.pc{border-left:0;border-top:1px solid var(--line)}
+  .ps,.ct{grid-template-columns:minmax(0,1fr)}
+  .ps-tx{border-left:0}
+  .ct-tx{border-right:0;padding-right:0}
+  .ct-map,.ct-map iframe{min-height:420px}
+  .sec-h{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+  :root{--hh:60px}
+  .logo{border-right:0;padding-right:0}
+  .logo svg{height:24px}.logo b{font-size:24px}
+  .nav{position:fixed;top:var(--hh);left:0;right:0;margin:0;flex-direction:column;gap:0;background:var(--bg);padding:4px var(--edge) 20px;border-bottom:1px solid var(--line);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .2s var(--e),transform .2s var(--e);font-size:22px}
+  .nav a{padding:14px 0;border-bottom:1px solid var(--line)}
+  .nav.open{opacity:1;transform:none;pointer-events:auto}
+  .hd-r{border-left:0;padding-left:0;gap:8px}
+  .hd-r .btn{height:40px;padding:0 16px;font-size:15px}
+  .burger{display:flex}
+  .burger[aria-expanded=true] i:first-child{transform:translateY(4.5px) rotate(45deg)}
+  .burger[aria-expanded=true] i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+  h1{font-size:clamp(64px,22vw,150px);white-space:normal;line-height:.88}
+  .meta{font-size:15px}
+  .band{grid-template-columns:minmax(0,1fr);height:auto}
+  .band-ph{margin-right:0;height:62vw}
+  .band-p{clip-path:polygon(48px 0,100% 0,100% 100%,0 100%,0 48px);margin-top:-48px;padding:36px var(--edge) 32px}
+  .band-p .D{font-size:clamp(56px,18vw,96px)}
+  .band-p .ul{align-self:stretch;justify-content:space-between}
+  .info{grid-template-columns:1fr 1fr}
+  .info>*{height:56px;font-size:16px;gap:10px;padding:0 var(--edge)}
+  .info>:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}
+  .info>:nth-child(2){border-left:0}
+  .info svg:not(.ar){width:22px;height:22px}
+  .tiles{grid-template-columns:1fr 1fr;height:auto}
+  .tile{height:112px;font-size:22px}
+  .t4 .crown{width:34%;right:4%}
+  .sec{padding:72px 0}
+  .sec-h{margin-bottom:32px}
+  .sec-h .D{font-size:clamp(56px,17vw,96px)}
+  .hall{padding:28px 0 32px}
+  .hall .btn,.ps-tx .btn{align-self:stretch}
+  .ps-ph{min-height:0;aspect-ratio:4/3}
+  .ps-tx{padding:28px 0 32px}
+  .strip{grid-template-columns:1fr 1fr;height:auto}
+  .strip img{aspect-ratio:4/3;height:auto}
+  .tg{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .pt{min-width:0}
+  .pt thead th{font-size:22px;padding:0 6px 12px}
+  .pt tbody th{font-size:14px;width:34%;padding-right:6px}
+  .pt td button{font-size:21px;padding:16px 6px}
+  .pt td button small{display:none}
+  .sum{grid-template-columns:minmax(0,1fr);padding:24px var(--edge)}
+  .sum-b{display:grid;grid-template-columns:1fr 1fr}
+  .sum-b .btn{padding:0 8px;font-size:16px}
+  .sum-b .btn:first-child{grid-column:1/-1}
+  .pc{padding:28px 0 36px}
+  .lad div{grid-template-columns:96px minmax(0,1fr)}
+  .rv{grid-template-columns:minmax(0,1fr);gap:28px}
+  .ct-tx{padding:32px 0}
+  .ct-a{font-size:clamp(34px,10.4vw,56px)}
+  .ct-b{grid-template-columns:1fr 1fr 1fr}
+  .ct-map,.ct-map iframe{min-height:360px}
+  .ct-map{margin:0 calc(var(--edge) * -1)}
+}
+@media (max-width:420px){
+  .logo{gap:8px}
+  .logo svg{height:20px}.logo b{font-size:20px}
+  .hd-r{gap:2px}
+  .hd-r .btn{padding:0 12px;font-size:14px;height:38px}
+  .burger{margin-right:-10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ar" viewBox="0 0 12 12"><path d="M2.5 9.5 9.5 2.5M3.5 2.5h6v6"/></symbol>
+  <symbol id="crown" viewBox="0 0 120 90"><path fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M12 66 6 18l28 26 14-36 14 34 22-30 6 54Z"/><path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M14 76c22-5 50-6 76-2M30 70v14M58 68v20M80 70v10"/><circle cx="6" cy="14" r="5" fill="currentColor"/><circle cx="48" cy="5" r="5" fill="currentColor"/><circle cx="84" cy="12" r="5" fill="currentColor"/></symbol>
+</svg>
+
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="logo" href="#top" aria-label="GameZone, наверх">
+      <svg viewBox="0 0 46 22" aria-hidden="true"><path d="M0 4h4V0h12v4H4v14h8v-6H8V8h8v14H4v-4H0zM22 0h20v6h-4v4h-4v4h-4v4h12v4H22v-6h4v-4h4V8h4V4H22z"/></svg>
+      <b>gamezone.</b>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#about">О клубе</a><a href="#price">Тарифы</a><a href="#promo">Акции</a><a href="#contacts">Контакты</a>
+    </nav>
+    <div class="hd-r">
+      <a class="hd-tel" href="tel:+79013777755">+7 901 377-77-55</a>
+      <a class="btn btn-l" href="#price">Забронировать</a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap top">
+    <h1 class="D">В своей зоне.</h1>
+    <p class="meta"><span>Санкт-Петербург /</span> <span>Беринга, 5 /</span> <span>24/7</span></p>
+  </div>
+  <div class="band">
+    <div class="band-ph"><img src="img/hall.jpg" alt="Зал GameZone: ряды игровых мест в неоновом свете" fetchpriority="high"></div>
+    <div class="band-p">
+      <b class="D">Залетай.</b>
+      <p>Играй один или приходи с&nbsp;командой.</p>
+      <a class="ul" href="#price">Забронировать место <svg class="ar"><use href="#ar"/></svg></a>
+    </div>
+  </div>
+  <div class="info">
+    <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Открыты круглосуточно</span>
+    <span><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>ул. Беринга, 5</span>
+    <a href="https://yandex.ru/maps/org/167530158402/?mode=routes" target="_blank" rel="noopener">Как добраться <svg class="ar"><use href="#ar"/></svg></a>
+  </div>
+  <div class="tiles">
+    <a class="tile t1" href="#promo">Бонусы за<br>посещения<span class="t-k">до 150 бонусов в месяц</span></a>
+    <div class="tile t2"><img src="img/keys.jpg" alt="Клавиатура с подсветкой в зале" loading="lazy"></div>
+    <a class="tile t3" href="#promo">24 часа<br>в розыгрыше<span class="t-k">каждый месяц</span></a>
+    <a class="tile t4" href="#promo">Время<br>в подарок<svg class="crown"><use href="#crown"/></svg></a>
+  </div>
+
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2 class="D">Три зала и PS5</h2>
+        <p>Залы отличаются железом и ценой. Характеристики — как в каталоге клуба на Яндексе</p>
+      </div>
+      <div class="halls" id="halls"></div>
+    </div>
+    <div class="wrap">
+      <div class="ps">
+        <div class="ps-ph"><img src="img/ps5.jpg" alt="Зона с телевизором, PlayStation 5 и диваном у стены с граффити" loading="lazy"></div>
+        <div class="ps-tx">
+          <h3 class="D">PlayStation 5</h3>
+          <p>Телевизор 55 дюймов, 4K, приставка и диван. Когда хочется поиграть на приставке вдвоём или компанией, а не за ПК</p>
+          <b class="D">300 ₽<small>за час</small></b>
+        </div>
+      </div>
+      <div class="strip">
+        <img src="img/graffiti.jpg" alt="Игроки у стены с граффити" loading="lazy">
+        <img src="img/row.jpg" alt="Ряд мест у стены с рисунком" loading="lazy">
+        <img src="img/premium.jpg" alt="Двое играют на соседних местах" loading="lazy">
+        <img src="img/cs.jpg" alt="Игрок в наушниках за ПК" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec light" id="price">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2 class="D">Тарифы</h2>
+        <p>Нажми на цену — посчитаем бронь и отправим её администратору в WhatsApp или Telegram</p>
+      </div>
+      <div class="tg" id="tg" role="group" aria-label="Дни недели">
+        <button data-v="wd" aria-pressed="true">Будни</button><button data-v="we" aria-pressed="false">Выходные</button>
+      </div>
+      <div class="tw"><table class="pt" id="pt"></table></div>
+      <div class="sum">
+        <div>
+          <div class="sum-k" id="sumK">VIP · 1 час · будни</div>
+          <div class="sum-p" id="sumP">179 ₽</div>
+        </div>
+        <div class="sum-b">
+          <a class="btn btn-l" id="bWa" href="https://wa.me/79013777755" target="_blank" rel="noopener">Забронировать в WhatsApp <svg class="ar"><use href="#ar"/></svg></a>
+          <a class="btn btn-o" id="bTg" href="https://telegram.me/gz_spb" target="_blank" rel="noopener">Telegram <svg class="ar"><use href="#ar"/></svg></a>
+          <a class="btn btn-o" href="tel:+79013777755">Позвонить</a>
+        </div>
+        <div class="sum-n" id="sumN" hidden>Текст брони скопирован, вставь его в чат</div>
+      </div>
+      <p class="note">PlayStation 5 — 300 ₽ в час. Цены за одно место, в клубе можно платить картой</p>
+    </div>
+  </section>
+
+  <section class="sec" id="promo">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2 class="D">Акции</h2>
+        <p>Действуют до февраля 2027. Чем чаще приходишь, тем больше получаешь</p>
+      </div>
+      <div class="pr">
+        <article class="pc">
+          <span class="pc-n">01</span>
+          <h3 class="D">Бонусы за каждое посещение</h3>
+          <p>Ходи в клуб в течение месяца и получай бонусы за каждый визит. Больше визитов за месяц — больше бонусов</p>
+          <div class="lad">
+            <div><span>1–5 визитов</span><i style="width:34%">50</i></div>
+            <div><span>6–10 визитов</span><i style="width:62%">100</i></div>
+            <div><span>15+ визитов</span><i class="hi" style="width:100%">150</i></div>
+          </div>
+        </article>
+        <article class="pc">
+          <span class="pc-n">02</span>
+          <h3 class="D">24 часа в розыгрыше</h3>
+          <p>Каждый месяц разыгрываем абонемент на сутки игры среди подписчиков. Подпишись и участвуй</p>
+          <div class="big24">24<small>часа игры</small></div>
+          <div class="soc">
+            <a class="btn btn-o" href="https://vk.com/gzspb" target="_blank" rel="noopener">ВКонтакте <svg class="ar"><use href="#ar"/></svg></a>
+            <a class="btn btn-o" href="https://telegram.me/gz_spb" target="_blank" rel="noopener">Telegram <svg class="ar"><use href="#ar"/></svg></a>
+          </div>
+        </article>
+        <article class="pc">
+          <span class="pc-n">03</span>
+          <h3 class="D">Время в подарок</h3>
+          <p>Дарим часы за посещения: чем дальше, тем больше</p>
+          <div class="lad">
+            <div><span>2-й визит</span><i style="width:40%">2 часа</i></div>
+            <div><span>5-й визит</span><i style="width:60%">3 часа</i></div>
+            <div><span>10-й визит</span><i class="hi" style="width:100%">5 часов или ночь</i></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec light" id="reviews">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2 class="D">Отзывы</h2>
+        <a class="rv-top" href="https://yandex.ru/maps/org/167530158402/reviews/" target="_blank" rel="noopener"><b>5.0</b><span>249 отзывов<br>на Яндекс Картах <svg class="ar"><use href="#ar"/></svg></span></a>
+      </div>
+      <div class="rv">
+        <blockquote><p>Комфортное место, цены не кусаются, всё нравится, ПК чёткие и комплектующие отличные</p><cite>Ярослав Данилин</cite></blockquote>
+        <blockquote><p>Лучший ПК-клуб, всегда сидим только здесь</p><cite>Артём Забудняк</cite></blockquote>
+        <blockquote><p>Идеальные цены, очень добрый и вежливый работник, всем советую</p><cite>Егор Бутусов</cite></blockquote>
+        <blockquote><p>Очень круто. Много раз ходил. Хорошие компьютеры. Советую</p><cite>Глеб Ковалевский</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contacts">
+    <div class="wrap">
+      <div class="sec-h"><h2 class="D">Контакты</h2><p>Работаем круглосуточно, без выходных</p></div>
+      <div class="ct">
+        <div class="ct-tx">
+          <p class="ct-a">Санкт-Петербург,<br>ул. Беринга, 5</p>
+          <p class="ct-l">Вход отдельный, прямо с улицы — ищи неоновую вывеску GAME ZONE в окне</p>
+          <a class="ct-tel" href="tel:+79013777755">+7 901 377-77-55</a>
+          <div class="ct-b">
+            <a class="btn btn-l" href="https://yandex.ru/maps/org/167530158402/?mode=routes" target="_blank" rel="noopener">Как добраться <svg class="ar"><use href="#ar"/></svg></a>
+            <a class="btn btn-o" href="https://wa.me/79013777755" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-o" href="https://telegram.me/gz_spb" target="_blank" rel="noopener">Telegram</a>
+            <a class="btn btn-o" href="https://vk.com/gzspb" target="_blank" rel="noopener">ВК</a>
+          </div>
+          <figure class="ct-ph"><img src="img/entrance.jpg" alt="Вход в клуб с улицы, вывеска GAME ZONE в окне" loading="lazy"><figcaption>Так выглядит вход</figcaption></figure>
+        </div>
+        <div class="ct-map"><iframe title="GameZone на карте" src="https://yandex.ru/map-widget/v1/?ll=30.248189%2C59.936846&z=16&pt=30.248189%2C59.936846%2Cpm2gnm" loading="lazy"></iframe></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft"><div class="wrap ft-in"><span>GameZone · компьютерный клуб · ул. Беринга, 5 · 24/7</span><a href="tel:+79013777755">+7 901 377-77-55</a></div></footer>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const AR = '<svg class="ar"><use href="#ar"/></svg>';
+const rub = n => n.toLocaleString("ru-RU").replace(/\u00a0/g, " ") + " ₽";
+const HALLS = [
+  {id:"game", name:"Общий", sub:"Основной зал, самый доступный тариф", spec:[["Монитор","AOC Gaming 24″, 144 Гц"],["Видеокарта","RTX 3050 8 ГБ"],["Процессор","Intel Core i5 9400F"],["Гарнитура","HyperX Cloud"],["Клавиатура","HyperX FPS Pro"],["Мышь","Logitech G102"]]},
+  {id:"vip", name:"VIP", sub:"Мониторы на 240 Гц — под шутеры", spec:[["Монитор","AOC AGON 25″, 240 Гц"],["Видеокарта","RTX 3060 12 ГБ"],["Процессор","Intel Core i7 8700"],["Гарнитура","HyperX Cloud II"],["Клавиатура","HyperX FPS Pro"],["Мышь","Logitech G102"]]},
+  {id:"prem", name:"Premium", sub:"Самое свежее железо в клубе", spec:[["Монитор","MSI G255, 180 Гц"],["Видеокарта","RTX 4060 8 ГБ"],["Процессор","Intel Core i5 12400F"],["Гарнитура","HyperX Cloud II"],["Клавиатура","HyperX Mars II"],["Накопитель","SSD NVMe 2 ТБ"]]}
+];
+const T = ["1 час", "Пакет 3 часа", "Пакет 5 часов", "Кибер-утро · 5 ч", "Кибер-ночь · 10 ч", "Кибер-сутки · 24 ч"];
+const P = {
+  wd:{game:[139,349,519,349,699,1779], vip:[179,449,589,399,799,1999], prem:[219,579,799,559,1159,2199]},
+  we:{game:[179,479,699,399,969,1779], vip:[199,529,769,459,969,1999], prem:[279,699,1089,669,1329,2199]}
+};
+const st = {day:"wd", hall:"vip", t:0};
+
+/* меню */
+const nav = $("#nav"), bg = $("#burger");
+bg.addEventListener("click", () => { const o = !nav.classList.contains("open"); nav.classList.toggle("open", o); bg.setAttribute("aria-expanded", o); });
+nav.addEventListener("click", e => { if(e.target.closest("a")){ nav.classList.remove("open"); bg.setAttribute("aria-expanded", false); } });
+
+/* залы */
+$("#halls").innerHTML = HALLS.map(h => `<article class="hall ${h.id === "prem" ? "hp" : ""}">
+  <div class="h-top"><h3 class="D">${h.name}</h3><span class="h-from">от ${P.wd[h.id][0]} ₽<small>/ч</small></span></div>
+  <p class="h-sub">${h.sub}</p>
+  <dl class="spec">${h.spec.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+  <a class="btn ${h.id === "prem" ? "btn-l" : "btn-o"}" href="#price" data-hall="${h.id}">Тарифы зала ${AR}</a>
+</article>`).join("");
+document.querySelectorAll("[data-hall]").forEach(a => a.addEventListener("click", () => { st.hall = a.dataset.hall; st.t = 0; draw(); }));
+
+/* тарифы */
+function msg(){
+  const h = HALLS.find(x => x.id === st.hall);
+  return `Привет! Хочу забронировать место: зал ${h.name}, ${T[st.t].toLowerCase()}, ${st.day === "wd" ? "будни" : "выходные"}, по сайту ${rub(P[st.day][st.hall][st.t])}. Когда: `;
+}
+function draw(){
+  const d = P[st.day];
+  $("#pt").innerHTML = `<thead><tr><th>Тариф</th>${HALLS.map(h => `<th>${h.name}</th>`).join("")}</tr></thead><tbody>` +
+    T.map((t, i) => `<tr><th>${t}</th>${HALLS.map(h => `<td><button data-h="${h.id}" data-t="${i}" aria-pressed="${h.id === st.hall && i === st.t}">${d[h.id][i].toLocaleString("ru-RU").replace(/\u00a0/g, " ")}<small>₽</small></button></td>`).join("")}</tr>`).join("") + "</tbody>";
+  const h = HALLS.find(x => x.id === st.hall);
+  $("#sumK").textContent = `${h.name} · ${T[st.t]} · ${st.day === "wd" ? "будни" : "выходные"}`;
+  $("#sumP").textContent = rub(d[st.hall][st.t]);
+  $("#bWa").href = "https://wa.me/79013777755?text=" + encodeURIComponent(msg());
+  document.querySelectorAll("#tg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === st.day));
+}
+$("#pt").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; st.hall = b.dataset.h; st.t = +b.dataset.t; draw(); });
+$("#tg").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; st.day = b.dataset.v; draw(); });
+$("#bTg").addEventListener("click", () => { if(navigator.clipboard) navigator.clipboard.writeText(msg()).then(() => $("#sumN").hidden = false).catch(() => {}); });
+draw();
+})();
+</script>
+</body>
+</html>
